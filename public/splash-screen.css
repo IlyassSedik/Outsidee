@@ -1,0 +1,204 @@
+/* loading page  */
+
+.page-loader {
+  background: #F9F9F9;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  display: none
+}
+
+.page-loading .page-loader,
+[data-kt-app-page-loading=on] .page-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+.loading-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+
+#loading-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.loader-ring-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#loading-content {
+  position: absolute;
+  inset: 0;
+  border: 3px solid transparent;
+}
+
+#loading-content:after,
+#loading-content:before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 5px;
+  bottom: 5px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+}
+
+/* Outer ring - SNCF secondary gray */
+#loading-content {
+  border-top-color: #706D6E;
+  border-bottom-color: #706D6E;
+  border-radius: 50%;
+  -webkit-animation: loader-outer 2.2s linear infinite;
+  -moz-animation: loader-outer 2.2s linear infinite;
+  -o-animation: loader-outer 2.2s linear infinite;
+  animation: loader-outer 2.2s linear infinite;
+}
+
+/* Middle ring - light accent (counter-rotation + pulse) */
+#loading-content:before {
+  left: 15px;
+  right: 15px;
+  top: 15px;
+  bottom: 15px;
+  border-top-color: #DDD2D8;
+  border-bottom-color: #DDD2D8;
+  -webkit-animation: loader-middle 3s ease-in-out infinite;
+  -moz-animation: loader-middle 3s ease-in-out infinite;
+  -o-animation: loader-middle 3s ease-in-out infinite;
+  animation: loader-middle 3s ease-in-out infinite;
+}
+
+/* Inner ring - SNCF red (fast, glowing) */
+#loading-content:after {
+  left: 25px;
+  right: 25px;
+  top: 25px;
+  bottom: 25px;
+  border-top-color: #E2001A;
+  border-bottom-color: #E2001A;
+  -webkit-animation: loader-inner 1.3s linear infinite;
+  -moz-animation: loader-inner 1.3s linear infinite;
+  -o-animation: loader-inner 1.3s linear infinite;
+  animation: loader-inner 1.3s linear infinite;
+}
+
+/* Logo size in loader */
+.loader-logo {
+  height: 96px;
+  max-width: 260px;
+}
+
+@-webkit-keyframes loader-outer {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-outer {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes loader-middle {
+  0% {
+    -webkit-transform: rotate(0deg) scale(1);
+            transform: rotate(0deg) scale(1);
+    box-shadow: 0 0 0 rgba(226, 0, 26, 0);
+  }
+  50% {
+    -webkit-transform: rotate(-180deg) scale(1.03);
+            transform: rotate(-180deg) scale(1.03);
+    box-shadow: 0 0 12px rgba(226, 0, 26, 0.35);
+  }
+  100% {
+    -webkit-transform: rotate(-360deg) scale(1);
+            transform: rotate(-360deg) scale(1);
+    box-shadow: 0 0 0 rgba(226, 0, 26, 0);
+  }
+}
+
+@keyframes loader-middle {
+  0% {
+    -webkit-transform: rotate(0deg) scale(1);
+            transform: rotate(0deg) scale(1);
+    box-shadow: 0 0 0 rgba(226, 0, 26, 0);
+  }
+  50% {
+    -webkit-transform: rotate(-180deg) scale(1.03);
+            transform: rotate(-180deg) scale(1.03);
+    box-shadow: 0 0 12px rgba(226, 0, 26, 0.35);
+  }
+  100% {
+    -webkit-transform: rotate(-360deg) scale(1);
+            transform: rotate(-360deg) scale(1);
+    box-shadow: 0 0 0 rgba(226, 0, 26, 0);
+  }
+}
+
+@-webkit-keyframes loader-inner {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    -webkit-transform: rotate(180deg);
+            transform: rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes loader-inner {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    -webkit-transform: rotate(180deg);
+            transform: rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+    opacity: 0.9;
+  }
+}

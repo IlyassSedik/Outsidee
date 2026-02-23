@@ -1,0 +1,32 @@
+// React vendors
+@import 'socicon/css/socicon.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import 'line-awesome/dist/line-awesome/css/line-awesome.css';
+@import 'prism-themes/themes/prism-shades-of-purple.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'animate.css/animate.css';
+@import 'nouislider/dist/nouislider.css';
+@import 'flatpickr/dist/flatpickr.css';
+
+#root {
+  display: contents;
+}
+
+// Validated row styling for WBS tables (using Jesa theme variables)
+.validated-row {
+  opacity: 0.6;
+  background-color: var(--jesa-mauve-100);
+  
+  // Ensure inputs in validated rows are visually disabled
+  input,
+  select,
+  textarea {
+    background-color: var(--jesa-gray-100) !important;
+    cursor: not-allowed !important;
+  }
+  
+  // Style the lock icon
+  .ki-lock-2 {
+    color: var(--jesa-gray-500);
+  }
+}
